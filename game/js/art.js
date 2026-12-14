@@ -76,7 +76,7 @@ function drawHills(ctx, pal, spotId) {
   }
   if (spotId === 'kelp') {
     // A leaning dead tree over the hollow.
-    ctx.strokeStyle = 'rgba(24,30,34,0.9)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(38,44,48,0.75)'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(1150, SURFACE - 6);
     ctx.quadraticCurveTo(1128, SURFACE - 90, 1064, SURFACE - 128); ctx.stroke();
     ctx.lineWidth = 4;
@@ -423,7 +423,7 @@ export function drawAngler(ctx, t, bend = 0, casting = 0) {
   const ctrlX = gripX + 96, ctrlY = gripY - 96 + bend * 10 + casting * -20;
   ctx.strokeStyle = '#3a2a1c'; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.moveTo(gripX - 14, gripY + 10); ctx.lineTo(gripX + 22, gripY - 8); ctx.stroke();
-  ctx.strokeStyle = '#6b4a2f'; ctx.lineWidth = 3.4;
+  ctx.strokeStyle = '#8a6238'; ctx.lineWidth = 4.2;
   ctx.beginPath(); ctx.moveTo(gripX + 16, gripY - 6);
   ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY); ctx.stroke();
   // Reel.

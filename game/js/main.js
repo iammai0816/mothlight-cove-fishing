@@ -101,7 +101,7 @@ function chooseFish(landingX) {
   let kg = species.kg[0] + (species.kg[1] - species.kg[0]) * sizeF;
   kg *= spot().sizeBias * (bait().big ? 1.12 : 1);
   kg = Math.round(kg * 100) / 100;
-  const value = Math.max(2, Math.round(kg * species.valuePerKg * (1 + species.rarity * 0.07)));
+  const value = Math.max(2, Math.round(kg * species.valuePerKg * 0.45 * (1 + species.rarity * 0.07)));
   return { species, kg, value, lengthCm: Math.round(14 + kg * 11 + species.rarity * 2) };
 }
 
@@ -215,10 +215,10 @@ function endDay() {
 
 function dayGrade() {
   const worth = dayWorth(), species = Object.keys(G.log).length;
-  if (worth >= 420 && species >= 6) return ['S', 'Legend of Mothlight Cove'];
-  if (worth >= 300) return ['A', 'A fine day on the water'];
-  if (worth >= 190) return ['B', 'The creel tells a good story'];
-  if (worth >= 100) return ['C', 'Supper, and a little besides'];
+  if (worth >= 260 && species >= 6) return ['S', 'Legend of Mothlight Cove'];
+  if (worth >= 190) return ['A', 'A fine day on the water'];
+  if (worth >= 125) return ['B', 'The creel tells a good story'];
+  if (worth >= 70) return ['C', 'Supper, and a little besides'];
   return ['D', 'The fish mostly won today'];
 }
 
@@ -563,8 +563,8 @@ function drawTitle() {
     'glowing that rises in Kelp Hollow at dusk…',
   ];
   lines.forEach((line, i) => text(line, W / 2, 252 + i * 27, { size: 17.5, align: 'center' }));
-  button(W / 2 - 130, 486, 260, 52, '🎣  Start the day', () => { ensureAudio(); newDay(); }, { active: true, size: 20 });
-  text('B shop · L species log · H help · M mute · P pause', W / 2, 556, { size: 14, align: 'center', color: '#bcd6d2' });
+  button(W / 2 - 130, 478, 260, 50, '🎣  Start the day', () => { ensureAudio(); newDay(); }, { active: true, size: 20 });
+  text('B shop · L species log · H help · M mute · P pause', W / 2, 546, { size: 14, align: 'center', color: '#bcd6d2' });
 }
 
 function drawCatchCard() {
@@ -592,7 +592,7 @@ function drawShop() {
     () => sellCreel(), { active: G.creel.length > 0, size: 17 });
   text('BAIT', 360, 246, { size: 15, weight: 'bold', color: '#ffd98f' });
   BAITS.forEach((b, i) => {
-    const y = 262 + i * 62;
+    const y = 260 + i * 58;
     const stock = b.stock === Infinity ? '∞' : G.baitStock[i];
     panel(360, y, 560, 54, G.baitIndex === i ? 'rgba(64,84,44,0.85)' : 'rgba(20,48,62,0.85)');
     text(`${b.name}  ×${stock}`, 380, y + 18, { size: 17, weight: 'bold' });
@@ -600,9 +600,9 @@ function drawShop() {
     button(782, y + 9, 118, 36, b.price === 0 ? (G.baitIndex === i ? 'Tied on' : 'Tie on') : `Buy ${b.price}c`,
       () => buyBait(i), { active: G.baitIndex === i, size: 15 });
   });
-  text('RODS', 360, 462, { size: 15, weight: 'bold', color: '#ffd98f' });
+  text('RODS', 360, 446, { size: 15, weight: 'bold', color: '#ffd98f' });
   RODS.forEach((r, i) => {
-    const y = 478 + i * 44;
+    const y = 460 + i * 42;
     text(`${r.name}${G.rodIndex === i ? '  ✓ in hand' : ''}`, 380, y + 14, { size: 16, weight: 'bold' });
     text(r.blurb, 380, y + 33, { size: 12.5, color: '#bcd6d2' });
     button(782, y, 118, 34, G.rodsOwned[i] ? (G.rodIndex === i ? 'In hand' : 'Take it') : `Buy ${r.price}c`,
@@ -731,9 +731,9 @@ function draw() {
   drawHud();
   drawPowerMeter();
   drawReelMeters();
-  if (G.messageTimer > 0 && G.mode !== 'title') {
-    panel(290, 118, 700, 36, 'rgba(8,28,40,0.78)');
-    text(G.message, W / 2, 137, { size: 16, align: 'center' });
+  if (G.messageTimer > 0 && G.mode !== 'title' && G.mode !== 'reeling' && !G.overlay) {
+    panel(330, 118, 620, 36, 'rgba(8,28,40,0.78)');
+    text(G.message, W / 2, 137, { size: 15.5, align: 'center' });
   }
   drawPrompt();
   if (G.mode === 'title') drawTitle();
@@ -803,7 +803,7 @@ function stageShot() {
   spawnAmbient();
   const fakeCatch = (id, kg) => {
     const species = SPECIES.find((s) => s.id === id);
-    const value = Math.max(2, Math.round(kg * species.valuePerKg * (1 + species.rarity * 0.07)));
+    const value = Math.max(2, Math.round(kg * species.valuePerKg * 0.45 * (1 + species.rarity * 0.07)));
     return { species, kg, value, lengthCm: Math.round(14 + kg * 11), stars: 2 };
   };
   const seedCreel = (list) => {
