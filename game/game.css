@@ -1,0 +1,16 @@
+/* Mothlight Cove: one framed canvas, deep-water page behind it. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: radial-gradient(1200px 700px at 50% 18%, #17384a 0%, #0a1e2b 55%, #05121c 100%);
+  display: grid; place-items: center; min-height: 100vh; padding: 18px;
+  font-family: Georgia, 'Times New Roman', serif; color: #e8ddc4;
+}
+#stage { width: min(1280px, 100%); }
+#lake {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border-radius: 14px; cursor: crosshair;
+  box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(232,221,196,.22), 0 0 90px rgba(64,160,170,.18);
+  background: #0d2c3d;
+}
+#fallback { max-width: 900px; margin: 14px auto 0; text-align: center; font-size: 15px; line-height: 1.5; opacity: .75; }
